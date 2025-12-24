@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Edu_NSW_ACT_Cursive } from "next/font/google";
 import "./globals.css";
+import Providers from "./providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const eduCursive = Edu_NSW_ACT_Cursive({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-edu-cursive",
 });
 
 const geistMono = Geist_Mono({
@@ -25,9 +33,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${eduCursive.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+         <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   );
